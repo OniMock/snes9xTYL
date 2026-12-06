@@ -1820,7 +1820,12 @@ bool8 S9xInitUpdate() {
 	if (os9x_softrendering>=2) {//GU mode
 		sceGuStart(0,list);
 
+		sceGuEnable(GU_SCISSOR_TEST);
 
+		sceGuDrawBufferList(GU_PSM_5551,(void*)(512*272*2*2+256*240*2),256);
+		sceGuScissor(0,0,256,256);
+		sceGuClearColor(0);
+		sceGuClear(GU_COLOR_BUFFER_BIT);
 
 		/* setup view port */
 		//sceGuOffset(2048 - (256/2),2048 - (240/2));

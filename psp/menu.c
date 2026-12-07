@@ -1336,14 +1336,13 @@ void show_batteryinfo()
 	static char bat_info[128];
 
 	struct tm *tsys;
-	time_t cur_time;
+	time_t cur_time = 0;
 	char lifeTimeStr[16], tempStr[8];
 	int lifeTime, temp;
 
 	if (!((update_infos >> 3) & 1)) {
 		//get current time
 		sceKernelLibcTime(&cur_time);
-		cur_time += os9x_timezone * 60 + os9x_daylsavings * 3600;
 		tsys = localtime(&cur_time);
 		if (scePowerIsBatteryExist()) {
 			//if exists battery, gather infos

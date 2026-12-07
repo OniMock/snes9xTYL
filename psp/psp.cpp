@@ -3574,9 +3574,8 @@ static void welcome_message(){
 	res=sceIoGetstat("s9xTYL.ini",&stat);
 	if (res<0) res=sceIoGetstat(str,&stat);
 	if (res>=0) {
-		time_t cur_time;
+		time_t cur_time=0;
 		sceKernelLibcTime(&cur_time);
-		cur_time+=os9x_timezone*60+os9x_daylsavings*3600;;
 		show_msg=0;
 	}
 	if (show_msg) show_message();
@@ -4257,8 +4256,7 @@ return;
 
 time_t GetCurrentTime()
 {
-	time_t cur_time;
+	time_t cur_time = 0;
 	sceKernelLibcTime(&cur_time);
-	cur_time += os9x_timezone * 60 + os9x_daylsavings * 3600;
 	return cur_time;
 }

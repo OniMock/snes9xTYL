@@ -2398,14 +2398,20 @@ void S9xUpdateScreen (){
 		sceKernelDcacheWritebackInvalidateAll();
 		return;
   case 2:
-		if(IPPU.ClipFixMaxCount==0 && IPPU.MainColorCount==0 && IPPU.FixColorCount==0 )
-			pspS9xUpdateScreen();
-		else
+		if (PPUPack.PPU.BGMode != 7)  // Temporary workaround to avoid display corruption caused by the PSP GU Mode 7 renderer.
 		{
-			pspS9xUpdateScreenFix();
+			if(IPPU.ClipFixMaxCount==0 && IPPU.MainColorCount==0 && IPPU.FixColorCount==0 )
+				pspS9xUpdateScreen();
+			else
+			{
+				pspS9xUpdateScreenFix();
+			}
+			ResetClipWindowsFix();
+			return;
+		}	else {
+			// Mode 7 is not supported by the PSP GU renderer; use the fast software path.
 		}
-		ResetClipWindowsFix();
-		return;
+		break;
   case 3:
 	  	if ((IPPU.ClipFixMaxCount>1 || IPPU.MainColorCount>0 || IPPU.FixColorCount>0 || (endy-starty+1>=PSP_GU_RENDER_MIN_UPDATED_LINES))&&
 			!((os9x_hack&OLD_PSP_ACCEL)&&(PPUPack.PPU.BGMode==2)&&(!Settings.WrestlemaniaArcade)) &&  // BGOffset Mode
@@ -2980,7 +2986,7 @@ PROF_END(11);
 	}
     
     IPPU.PreviousLine = IPPU.CurrentLine;
-  if (os9x_softrendering==4){  
+  if (os9x_softrendering>=2){
 		u32 *src,*dst;
 		src=(u32*)(GPUPack.GFX.Screen+starty*GPUPack.GFX.Pitch2);		
 		/*if (!os9x_render)	{

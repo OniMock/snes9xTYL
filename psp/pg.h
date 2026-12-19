@@ -140,6 +140,8 @@ static inline void __memcpy4aa(void *d, void *s, unsigned long c)
 static inline void __memcpy4a(unsigned long *d, unsigned long *s, unsigned long c)
 {
 	unsigned long wk,counter;
+	unsigned long dst=(unsigned long)d;
+	unsigned long src=(unsigned long)s;
 
 	asm volatile (
 		"		.set	push"				"\n"
@@ -156,10 +158,10 @@ static inline void __memcpy4a(unsigned long *d, unsigned long *s, unsigned long 
 		"		.set	pop"				"\n"
 
 			:	"=&r" (wk),		// %0
-				"=&r" (counter)	// %1
-			:	"r" (d),		// %2
-				"r" (s),		// %3
-				"r" (c)			// %4
+				"=&r" (counter),	// %1
+				"+r" (dst),		// %2
+				"+r" (src)		// %3
+			:	"r" (c)			// %4
 	);
 }
 

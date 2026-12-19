@@ -914,7 +914,6 @@ static int me_MixSound(me_sound_t *p){
 	memcpy(&APUPack,(void*)UNCACHE_PTR(&APUPack),sizeof(struct SAPUPACK));
 	memcpy(&SoundData,(void*)UNCACHE_PTR(&SoundData),sizeof(SSoundData));
 	memcpy((void*)NORMAL_PTR(IAPU.RAM),(void*)UNCACHE_PTR(IAPU.RAM),0x10000);
-	int apuenabled = (*(p->os9x_apuenabled_ptr)==2)&&(!(*(p->os9x_paused_ptr)));
 	APUPack.apu_event1_cpt1_me=apu_event1_cpt1;
 	APUPack.apu_ram_write_cpt1_me=apu_ram_write_cpt1;
 		if(me_resumeing)
@@ -954,8 +953,7 @@ static int me_MixSound(me_sound_t *p){
 			src=(u32*)(p->buffer[3]);
 			dst=(u32*)(p->buffer[next_buffer_idx]);
 //			sprintf(me_debug_str,"a%d,p%d\n",*(p->os9x_apuenabled_ptr),*(p->os9x_paused_ptr));
-			if (apuenabled){
-			//	if(apuenabled){
+			if ((*(p->os9x_apuenabled_ptr)==2)&&(!(*(p->os9x_paused_ptr)))) {
 				if (p->freqratio==(1<<16)) { // 1/1
 					S9xMixSamples((uint8*)dst,p->sample_count);
 				} else if (p->freqratio==(1<<15)) { // 1/2
@@ -1143,8 +1141,10 @@ static void me_StartSound (){
 	p->buffer_idx=2;
 	p->sample_count=((stSoundStatus.buffer_size))>>1;
 	p->freqratio=snd_freqratio;
+	p->freqerr=0;
 	p->os9x_apuenabled_ptr=(int*)( ((int)&os9x_apuenabled)|0x40000000);
 	p->os9x_paused_ptr=(int*)( ((int)&os9x_paused)|0x40000000);
+	p->mixsample_flag=0;
 	p->exit=0;
 
 	//debug_count++;
@@ -1385,8 +1385,8 @@ static int S9xProcessSound (SceSize ,void *) {
 #endif
 	u32 sample_count=(stSoundStatus.buffer_size)>>1;
 //debug_log( "Thread start!" );
-	memset((char*)SoundBuffer[0],0,sample_count*2);
-	memset((char*)SoundBuffer[1],0,sample_count*2);
+	for (i = 0; i < 4; i++)
+		memset((char*)SoundBuffer[i], 0, sample_count * 2);
 
 #ifndef ME_SOUND
 	apu_ram_save=IAPU.RAM;
@@ -1908,10 +1908,8 @@ static void after_pause(){
 	else S9xSetSoundMute( true );
 #endif
 	InitSoundThread();
-#ifndef ME_SOUND
 	if (os9x_apuenabled==2)	S9xSetSoundMute( false );
 	else S9xSetSoundMute( true );
-#endif
 }
 ////////////////////////////////////////////////////////////////////////////////////////
 // Ge Callback

@@ -1704,6 +1704,13 @@ void S9xSyncSpeed()
 		++next1_autofs.tv_usec;
 	}
 
+	if (IPPU.RenderThisFrame) {
+		// Allow lower-priority PSP system tasks, including volume control,
+		// to run while the emulator is active.
+		sceKernelDelayThread(1000);
+		sceKernelLibcGettimeofday( &now, 0 );
+	}
+
 	if ( os9x_TurboMode ){
 		if( ++IPPU.FrameSkip >= Settings.TurboSkipFrames ){
 			IPPU.FrameSkip = 0;

@@ -83,7 +83,7 @@ extern u32 now_tick;
 
 //optimize
 #ifndef WIN32
-//long�z����R�s�[�B�z�񋫊E��4�o�C�g�A���C������Ă���K�v����
+//long配列をコピー。配列境界は4バイトアラインされている必要あり
 static inline void __memcpy4(void *d, void *s, unsigned long c)
 {
 	unsigned long *dl=(unsigned long *)d;
@@ -92,7 +92,7 @@ static inline void __memcpy4(void *d, void *s, unsigned long c)
 }
 
 
-//long�z��ɃZ�b�g�B�z�񋫊E��4�o�C�g�A���C������Ă���K�v����
+//long配列にセット。配列境界は4バイトアラインされている必要あり
 static inline void __memset4(void *d, unsigned long v, unsigned long c)
 {	
 	unsigned long *dl=(unsigned long *)d;		
@@ -100,8 +100,8 @@ static inline void __memset4(void *d, unsigned long v, unsigned long c)
 }
 
 
-//long�z����R�s�[�B�z�񋫊E��4�o�C�g�A���C������Ă���K�v����
-//�R���p�C���̍œK���ɂ���ė\�����Ȃ��R�[�h����������邽�߁A�\���ɒ��ӂ̂��ƁB
+//long配列をコピー。配列境界は4バイトアラインされている必要あり
+//コンパイラの最適化によって予期しないコードが生成されるため、十分に注意のこと。
 static inline void __memcpy4aa(void *d, void *s, unsigned long c)
 {
 	unsigned long wk0,wk1,wk2,wk3;
@@ -133,10 +133,10 @@ static inline void __memcpy4aa(void *d, void *s, unsigned long c)
 	);
 }
 
-//long�z����R�s�[�B�z�񋫊E��4�o�C�g�A���C������Ă���K�v����
-//s,d�͎Q�Ɠn�������ɂȂ�̂ŁA���^�[����͕ύX����Ă���ƍl�����ق����ǂ�
-//�R���p�C���̍œK���ɂ���ė\�����Ȃ��R�[�h����������邽�߁A�\���ɒ��ӂ̂��ƁB__memcpy4�̂ق������S�B
-//�Ƃ����܂���c�ŏ����Ă��S�R�ς��Ȃ��悤�ȁB��ݶޯ��̂ɁB
+//long配列をコピー。配列境界は4バイトアラインされている必要あり
+//s,dは参照渡し扱いになるので、リターン後は変更されていると考えたほうが良い
+//コンパイラの最適化によって予期しないコードが生成されるため、十分に注意のこと。__memcpy4のほうが安全。
+//といいますかcで書いても全然変わらないような。ガンガッタのに。
 static inline void __memcpy4a(unsigned long *d, unsigned long *s, unsigned long c)
 {
 	unsigned long wk,counter;

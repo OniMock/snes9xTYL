@@ -154,15 +154,15 @@ extern volatile int *mixsample_flag,*emulapu_flag;
 
 
 
-#define SJIS_SQUARE "Å†"
-#define SJIS_CROSS "Å~"
-#define SJIS_CIRCLE "Åõ"
-#define SJIS_TRIANGLE "Å¢"
-#define SJIS_RIGHT "Å®"
-#define SJIS_LEFT "Å©"
-#define SJIS_UP "Å™"
-#define SJIS_DOWN "Å´"
-#define SJIS_STAR "Åö"
+#define SJIS_SQUARE "\x81\xA0"  //‚ñ°
+#define SJIS_CROSS "\x81\x7E"  //√ó
+#define SJIS_CIRCLE "\x81\x9B"  //‚óã
+#define SJIS_TRIANGLE "\x81\xA2"  //‚ñ≥
+#define SJIS_RIGHT "\x81\xA8"  //‚Üí
+#define SJIS_LEFT "\x81\xA9"  //‚Üê
+#define SJIS_UP "\x81\xAA"  //‚Üë
+#define SJIS_DOWN "\x81\xAB"  //‚Üì
+#define SJIS_STAR "\x81\x9A"  //‚òÖ
 
 
 #define printf pspDebugScreenPrintf

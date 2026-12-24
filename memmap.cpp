@@ -3990,7 +3990,7 @@ void CMemory::ApplyROMFixes ()
     
     Settings.APURAMInitialValue = 0xff;
 
-    if (strcmp (ROMName, "���Ը�Ҷ���ݾ�") == 0 ||
+    if (strcmp (ROMName, "\xB7\xAD\xB3\xD4\xB8\xA5\xD2\xB6\xDE\xD0\xC3\xDD\xBE\xB2") == 0 || // ｷｭｳﾔｸ･ﾒｶﾞﾐﾃﾝｾｲ
     	strcmp (ROMName, "KENTOUOU WORLDCHAMPIO") == 0 ||
     	strcmp (ROMName, "TKO SUPERCHAMPIONSHIP") == 0 ||
     	strcmp (ROMName, "TKO SUPER CHAMPIONSHI") == 0 ||
@@ -4191,7 +4191,7 @@ void CMemory::ApplyROMFixes ()
     }
 
     // Additional game fixes by sanmaiwashi ...
-    if (strcmp (ROMName, "SFX ŲĶ������ɶ��� 1") == 0) 
+    if (strcmp (ROMName, "SFX \xC5\xB2\xC4\xB6\xDE\xDD\xC0\xDE\xD1\xD3\xC9\xB6\xDE\xC0\xD8 1") == 0) // SFX ﾅｲﾄｶﾞﾝﾀﾞﾑﾓﾉｶﾞﾀﾘ 1
     {
 	bytes0x2000 [0xb18] = 0x4c;
 	bytes0x2000 [0xb19] = 0x4b;
@@ -4215,7 +4215,7 @@ void CMemory::ApplyROMFixes ()
     }
 
     if (strncmp (ROMName, "SWORD WORLD SFC", 15) == 0 ||
-        strcmp (ROMName, "SFC ���ײ�ް") == 0)
+        strcmp (ROMName, "SFC \xB6\xD2\xDD\xD7\xB2\xC0\xDE\xB0") == 0) // SFC ｶﾒﾝﾗｲﾀﾞｰ
     {
 	(IAPUuncached.OneCycle) = 15;
 	SNESGameFixes.NeedInit0x2137 = TRUE;
@@ -4224,7 +4224,7 @@ void CMemory::ApplyROMFixes ()
     if (strncmp (ROMName, "SHIEN THE BLADE CHASE", 21) == 0)
 	SNESGameFixes.Old_Read0x4200 = TRUE;
 
-    if (strcmp (ROMName, "�޼�� ���ޭ��޲����") == 0)
+    if (strcmp (ROMName, "\xBA\xDE\xBC\xDE\xD7 \xB6\xB2\xBC\xDE\xAD\xB3\xC0\xDE\xB2\xB9\xAF\xBE\xDD") == 0) // ｺﾞｼﾞﾗ ｶｲｼﾞｭｳﾀﾞｲｹｯｾﾝ
 	SNESGameFixes.NeedInit0x2137 = TRUE;
 
     if (strcmp (ROMName, "UMIHARAKAWASE") == 0)
@@ -4245,8 +4245,8 @@ void CMemory::ApplyROMFixes ()
 	    Map [0x408 + c] = ROM - 0x8000;
     }
 
-    if (strcmp (ROMName, "���̧߰н�") == 0 || 
-	strcmp (ROMName, "���̧߰н� 2") == 0 ||
+    if (strcmp (ROMName, "\xBD\xB0\xCA\xDF\xB0\xCC\xA7\xD0\xBD\xC0") == 0 || // ｽｰﾊﾟｰﾌｧﾐｽﾀ
+	strcmp (ROMName, "\xBD\xB0\xCA\xDF\xB0\xCC\xA7\xD0\xBD\xC0 2") == 0 || // ｽｰﾊﾟｰﾌｧﾐｽﾀ 2
 	strcmp (ROMName, "ZENKI TENCHIMEIDOU") == 0 ||
 	strcmp (ROMName, "GANBA LEAGUE") == 0)
     {
@@ -4264,10 +4264,10 @@ void CMemory::ApplyROMFixes ()
     if (strcmp (ROMName, "goemon 4") == 0)
 	SNESGameFixes.SRAMInitialValue = 0x00;
 
-    if (strcmp (ROMName, "PACHISLO �ݷ��") == 0)
+    if (strcmp (ROMName, "PACHISLO \xB9\xDD\xB7\xAD\xB3") == 0) // PACHISLO ｹﾝｷｭｳ
 	SNESGameFixes._0x213E_ReturnValue = 1;
 
-    if (strcmp (ROMName, "�� ϰ�ެ� ĳʲ���") == 0)
+    if (strcmp (ROMName, "\xBB\xDE \xCF\xB0\xBC\xDE\xAC\xDD \xC4\xB3\xCA\xB2\xC3\xDE\xDD") == 0) // ｻﾞ ﾏｰｼﾞｬﾝ ﾄｳﾊｲﾃﾞﾝ
 	SNESGameFixes.TouhaidenControllerFix = TRUE;
 
     if (strcmp (ROMName, "DRAGON KNIGHT 4") == 0)

@@ -7927,7 +7927,7 @@ static const unsigned short map[TOTAL_TBL][2] = {
 { 0x49FC, 0xFA2D},
 { 0x4AFC, 0x9E19},
 { 0x4BFC, 0x9ED1},
-// ユーザ定義　変更したらテーブルの数を変更すること
+// 繝ｦ繝ｼ繧ｶ螳夂ｾｩ縲螟画峩縺励◆繧峨ユ繝ｼ繝悶Ν縺ｮ謨ｰ繧貞､画峩縺吶ｋ縺薙→
 { 0x2e, 0x2009}, // thinsp
 { 0x4081, 0x2002}, // ensp
 };

@@ -12,7 +12,7 @@ int getFilePath(char *out,int can_exit);
 int getNoExtFilePath(char *out,int can_exit);
 int filer_init(const char *msg, const char *path);
 
-// —LŒø‚ÈŠg’£q
+// æœ‰åŠ¹ãªæ‹¡å¼µå­
 enum {    
   EXT_SMC,
   EXT_SFC,

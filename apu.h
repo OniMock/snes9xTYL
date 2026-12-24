@@ -284,27 +284,27 @@ extern SAPUEVENTS  *  const stAPUEvents_p;
 //extern volatile int32 *  const Uncache_APU_Cycles_p;
 //extern uint8 * const Uncache_APU_OutPorts_p;
 //extern volatile bool8 *  const Uncache_IAPU_APUExecuting_p;
-//1@’P‘Ì
+//1ã€€å˜ä½“
 //#define Uncache_APU_Cycles (*Uncache_APU_Cycles_p)
 //#define Uncache_APU_OutPorts Uncache_APU_OutPorts_p
 //#define IAPU_APUExecuting (*Uncache_IAPU_APUExecuting_p)
-//2@\‘¢‘Ì
+//2ã€€æ§‹é€ ä½“
 //#define Uncache_APU_Cycles (((SAPUEVENTS*)UNCACHE_PTR(&stAPUEvents))->APU_Cycles)
 //#define Uncache_APU_OutPorts (((SAPUEVENTS*)UNCACHE_PTR(&stAPUEvents))->APU_OutPorts)
 //#define IAPU_APUExecuting (((SAPUEVENTS*)UNCACHE_PTR(&stAPUEvents))->APUExecuting)
-//2.5@\‘¢‘Ì
+//2.5ã€€æ§‹é€ ä½“
 #define Uncache_APU_Cycles (stAPUEvents_p->APU_Cycles)
 #define Uncache_APU_OutPorts (stAPUEvents_p->APU_OutPorts)
 #define IAPU_APUExecuting (stAPUEvents_p->APUExecuting)
-//3 ƒXƒNƒ‰ƒbƒ`ƒpƒbƒh‚Å‚«‚È‚¢
+//3 ã‚¹ã‚¯ãƒ©ãƒƒãƒãƒ‘ãƒƒãƒ‰ã§ããªã„
 //#define Uncache_APU_Cycles (*(int32*)UNCACHE_PTR(0x10400))
 //#define Uncache_APU_OutPorts ((uint8*)UNCACHE_PTR(0x10404))
 //#define IAPU_APUExecuting (*(int32*)UNCACHE_PTR(0x10408))
-//–ˆ‰ñ‚Å–³‚­Aˆê’èŠúŠÔ‚²‚Æ‚ÉIAPU_APUExecutingXV‚·‚é
+//æ¯å›ã§ç„¡ãã€ä¸€å®šæœŸé–“ã”ã¨ã«IAPU_APUExecutingæ›´æ–°ã™ã‚‹
 #if 1
 #define FAST_IAPU_APUEXECUTING_CHECK
 #endif
-//#define IAPU_APUExecuting IAPUuncached.APUExecuting //•s‹ï‡‚Ì‰Â”\«‚ ‚è
+//#define IAPU_APUExecuting IAPUuncached.APUExecuting //ä¸å…·åˆã®å¯èƒ½æ€§ã‚ã‚Š
 #else
 #define Uncache_APU_Cycles APUPack.APU.Cycles
 #define Uncache_APU_OutPorts APUPack.APU.OutPorts

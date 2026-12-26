@@ -2,7 +2,7 @@
 	//japanese
 		//error
 		[ERR_OUT_OF_MEM] = "メモリ外です。",
-		[ERR_READ_MEMSTICK] = "メモリースティックの読み込みでエラーが発生しました。\nメモリースティックを確認してください。\n(PCのカードリーダーを使ってください)\nメモリースティックが破損している可能\性があります。",
+		[ERR_READ_MEMSTICK] = "メモリースティックの読み込みでエラーが発生しました。\nメモリースティックを確認してください。\n(PCのカードリーダーを使ってください)\nメモリースティックが破損している可能性があります。",
 
 		[ERR_INIT_SNES] = "メモリの問題でSFCを初期化できません",
 		[ERR_LOADING_ROM] = "ROM読み込みエラー",
@@ -29,7 +29,7 @@
 		[INFO_FAV_REMOVED] = "お気に入りから削除しました",
 		[INFO_NO_FAV_GAMES] = "お気に入りのゲームはまだありません",
 		//filer
-		[FILER_STATUS_CANEXIT1] = "%s 実行 " SJIS_SQUARE " 標準設定で実行  " SJIS_STAR "  %s ゲームに戻る  "  SJIS_STAR "  " SJIS_TRIANGLE " %s  "  SJIS_STAR "  十\字 移動",
+		[FILER_STATUS_CANEXIT1] = "%s 実行 " SJIS_SQUARE " 標準設定で実行  " SJIS_STAR "  %s ゲームに戻る  "  SJIS_STAR "  " SJIS_TRIANGLE " %s  "  SJIS_STAR "  十字 移動",
 		[FILER_STATUS_NOEXIT1] = "%s 実行 " SJIS_SQUARE " 標準設定で実行  "  SJIS_STAR "  " SJIS_TRIANGLE " %s          " SJIS_UP "," SJIS_DOWN "," SJIS_LEFT "," SJIS_RIGHT " リストを移動",
 		[FILER_STATUS_CANEXIT2] = "%s 実行 %s ゲームに戻る " SJIS_TRIANGLE " %s  " SJIS_UP "," SJIS_DOWN "," SJIS_LEFT "," SJIS_RIGHT " リストを移動",
 		[FILER_STATUS_NOEXIT2] = "%s 実行 " SJIS_TRIANGLE " %s                  " SJIS_UP "," SJIS_DOWN "," SJIS_LEFT "," SJIS_RIGHT " リストを移動",
@@ -113,10 +113,10 @@
 		[MENU_STATE_ISDELETING] = "削除しています...",
 		[MENU_STATE_ISIMPORTING] = "ステートセーブをインポートしています...",
 		[MENU_STATE_ISEXPORTINGS9X] = "SNES9Xステートセーブをエクスポートしています...",
-		[MENU_STATE_NOSTATE] = "使用可能\なステートセーブがありません",
+		[MENU_STATE_NOSTATE] = "使用可能なステートセーブがありません",
 		[MENU_STATE_AUTOSAVETIMER] = "%d分毎",
 		[MENU_STATE_AUTOSAVETIMER_OFF] = "オフ",
-		[MENU_STATE_WARNING_LOWBAT] = "電池残量が低下しています。\nセーブ中に電源が切れるとメモリースティックが破損する可能\性があります。\n続行しますか?",
+		[MENU_STATE_WARNING_LOWBAT] = "電池残量が低下しています。\nセーブ中に電源が切れるとメモリースティックが破損する可能性があります。\n続行しますか?",
 		[MENU_GAME_SAVINGDEFAULTSETTINGS] = "現在の設定を標準設定として保存しています",
 		[MENU_GAME_CONFIRMRESET] = "SFCをリセットしますか?",
 		[MENU_MISC_SAVINGJPEG] = "JPEGスナップショットを保存しています...",
@@ -169,15 +169,15 @@
 		[MENU_CONTROLS_INPUT_NOFORMENU] = "メニューにアクセスするために設定されたボタンありません。\nボタンを選んでください。",
 #ifdef HOME_HOOK
 		[MENU_CONTROLS_INPUT_DEFAULT] = "標準プロファイルを選択してください\n\n"
-			SJIS_CROSS " - 標準, SFCの十\字ボタンがPSPの十\字ボタンに割り当てられます。\n\n"
-			SJIS_CIRCLE " - 標準, SFCの十\字ボタンがPSPのアナログスティックに割り当てられます。\n\n"
-			SJIS_SQUARE " - 標準, SFCの十\字ボタンがPSPの十\字ボタンとアナログスティックに割り当てられます。\n\n"
+			SJIS_CROSS " - 標準, SFCの十字ボタンがPSPの十字ボタンに割り当てられます。\n\n"
+			SJIS_CIRCLE " - 標準, SFCの十字ボタンがPSPのアナログスティックに割り当てられます。\n\n"
+			SJIS_SQUARE " - 標準, SFCの十字ボタンがPSPの十字ボタンとアナログスティックに割り当てられます。\n\n"
 			SJIS_TRIANGLE " キャンセル\n",
 #else
 		[MENU_CONTROLS_INPUT_DEFAULT] = "標準プロファイルを選択してください\n\n"
-			SJIS_CROSS " - 標準, SFCの十\字ボタンがPSPの十\字ボタンに割り当てられます。\nメニューはアナログスティック左に割り当てます。\n\n"
-			SJIS_CIRCLE " - 標準, SFCの十\字ボタンがPSPのアナログスティックに割り当てられます。\nメニューは十\字ボタン左に割り当てます。\n\n"
-			SJIS_SQUARE " - Default, SFCの十\字ボタンがPSPの十\字ボタンとアナログスティックに割り当てられます。\nメニューはL+Rトリガーに割り当てます。\n\n"
+			SJIS_CROSS " - 標準, SFCの十字ボタンがPSPの十字ボタンに割り当てられます。\nメニューはアナログスティック左に割り当てます。\n\n"
+			SJIS_CIRCLE " - 標準, SFCの十字ボタンがPSPのアナログスティックに割り当てられます。\nメニューは十字ボタン左に割り当てます。\n\n"
+			SJIS_SQUARE " - Default, SFCの十字ボタンがPSPの十字ボタンとアナログスティックに割り当てられます。\nメニューはL+Rトリガーに割り当てます。\n\n"
 			SJIS_TRIANGLE " キャンセル\n",
 #endif
 
@@ -201,7 +201,7 @@
 		[MENU_ICONS_VIDEO_SLIMITVALUE] = "FPS速度制限",
 		[MENU_ICONS_VIDEO_SLIMITVALUE_HELP] = "速度制限がオンのときのみ\n使われます。",
 		[MENU_ICONS_VIDEO_FSKIP] = "フレームスキップ",
-		[MENU_ICONS_VIDEO_FSKIP_HELP] = "表\示されないスプライトがある\n場合は固定値を選んでください。",
+		[MENU_ICONS_VIDEO_FSKIP_HELP] = "表示されないスプライトがある\n場合は固定値を選んでください。",
 		[MENU_ICONS_VIDEO_SMOOTHING] = "スムーシング",
 		[MENU_ICONS_VIDEO_SMOOTHING_HELP] = "何の影響もないときのみ\nオンにすべきです。",
 		[MENU_ICONS_VIDEO_VSYNC] = "垂直同期",
@@ -212,17 +212,17 @@
 		[MENU_ICONS_VIDEO_GAMMA_HELP] = "より明るめな描画をさせます。",
 		[MENU_ICONS_VIDEO_SCRCALIB] = "画面位置補正",
 		[MENU_ICONS_VIDEO_SCRCALIB_HELP] = "邪魔な黒い枠を取り除くのに\n役立ちます。",
-		[MENU_ICONS_VIDEO_SHOWFPS] = "FPS表\示",
-		[MENU_ICONS_VIDEO_SHOWFPS_HELP] = "1行目はエミュレートされる\nフレーム数を表\示します。\n2行目は本当のFPSを表\示します。",
+		[MENU_ICONS_VIDEO_SHOWFPS] = "FPS表示",
+		[MENU_ICONS_VIDEO_SHOWFPS_HELP] = "1行目はエミュレートされる\nフレーム数を表示します。\n2行目は本当のFPSを表示します。",
 
 		[MENU_VIDEO_MODE_1_1] = "等倍",
 		[MENU_VIDEO_MODE_ZOOM_FIT] = "画面に合わせて拡大",
 		[MENU_VIDEO_MODE_ZOOM_4_3RD] = "4/3倍",
 		[MENU_VIDEO_MODE_ZOOM_WIDE] = "ワイドに拡大",
-		[MENU_VIDEO_MODE_FULLSCREEN] = "全画面表\示",
-		[MENU_VIDEO_MODE_FULLSCREEN_CLIPPED] = "一部を切り取って全画面表\示",
-		[MENU_VIDEO_ENGINE_APPROX] = "ほぼ正確なソ\フトウェア描画",
-		[MENU_VIDEO_ENGINE_ACCUR] = "正確なソ\フトウェア描画",
+		[MENU_VIDEO_MODE_FULLSCREEN] = "全画面表示",
+		[MENU_VIDEO_MODE_FULLSCREEN_CLIPPED] = "一部を切り取って全画面表示",
+		[MENU_VIDEO_ENGINE_APPROX] = "ほぼ正確なソフトウェア描画",
+		[MENU_VIDEO_ENGINE_ACCUR] = "正確なソフトウェア描画",
 		[MENU_VIDEO_ENGINE_ACCEL] = "PSPアクセラレータ",
 		[MENU_VIDEO_ENGINE_ACCEL_ACCUR] = "PSPｱｸｾﾗﾚｰﾀ+正確なｿﾌﾄｳｪｱ描画",
 		[MENU_VIDEO_ENGINE_ACCEL_APPROX] = "PSPｱｸｾﾗﾚｰﾀ+ほぼ正確なｿﾌﾄｳｪｱ描画",
@@ -231,7 +231,7 @@
 		[MENU_VIDEO_FSKIP_CHANGEAUTO_AUTO] = "   設定値以下で自動的に変更",
 		[MENU_VIDEO_FSKIP_CHANGEAUTO_FIXED] = "   固定",
 
-		[MENU_STATUS_VIDEO_SCRCALIB] = "十\字ボタン : 画面位置 " SJIS_STAR " アナログスティック : 画面サイズ " SJIS_STAR " " SJIS_TRIANGLE " 標準 " SJIS_STAR " %s 終了",
+		[MENU_STATUS_VIDEO_SCRCALIB] = "十字ボタン : 画面位置 " SJIS_STAR " アナログスティック : 画面サイズ " SJIS_STAR " " SJIS_TRIANGLE " 標準 " SJIS_STAR " %s 終了",
 
 		// SOUND OPTIONS
 		[MENU_ICONS_SOUND] = "音声",
@@ -245,7 +245,7 @@
 		[MENU_ICONS_SOUND_APURATIO_HELP] = "それが何をするか知っている\n高度なユーザー向けです。",
 		// MISC OPTIONS
 		[MENU_ICONS_MISC] = "その他",
-		[MENU_ICONS_MISC_FILEVIEWER] = "ファイル表\示",
+		[MENU_ICONS_MISC_FILEVIEWER] = "ファイル表示",
 		[MENU_ICONS_MISC_FILEVIEWER_HELP] = "簡単なファイルビューワーです。",
 		[MENU_ICONS_MISC_PSPCLOCK] = "PSPクロック速度",
 		[MENU_ICONS_MISC_PSPCLOCK_HELP] = "222MHz以上はオーバークロック\nではありません。\n安全でも電池を速く消費します。",
@@ -254,7 +254,7 @@
 		[MENU_ICONS_MISC_SNAPSHOT] = "スナップショット",
 		[MENU_ICONS_MISC_SNAPSHOT_HELP] = "現在のゲームの画面の\nスナップショットを撮ります。\nファイル一覧で使われます。",
 		[MENU_ICONS_MISC_SWAPBG] = "背景切り替え",
-		[MENU_ICONS_MISC_SWAPBG_HELP] = "DATA/logo.zipから\n背景を表\示します。",
+		[MENU_ICONS_MISC_SWAPBG_HELP] = "DATA/logo.zipから\n背景を表示します。",
 		[MENU_ICONS_MISC_BGMUSIC] = "メニューBGM",
 		[MENU_ICONS_MISC_BGMUSIC_HELP] = "メニューBGMはPSPを300MHzで\n動作させる必要があります。\n音楽はDATA/music.zipから再生し\nます。SPCフォーマットのみです。",
 		[MENU_ICONS_MISC_BGFX] = "メニューバックグラウンドCG",
@@ -307,7 +307,7 @@
 		[MENU_ICONS_CHEATS_REMOVEALL] = "全コード削除",
 		[MENU_ICONS_CHEATS_REMOVEALL_HELP] = "全てのコードを削除します。",
 		// ABOUT
-		[MENU_ICONS_ABOUT] = "このソ\フトについて",
+		[MENU_ICONS_ABOUT] = "このソフトについて",
 		[MENU_ICONS_ABOUT_CREDITS] = "クレジット",
 		[MENU_ICONS_ABOUT_SUPPORT] = "サポート",
 		[MENU_ABOUT_SUPPORT_FOLLOW] = "プロジェクトをフォローする:",
@@ -350,11 +350,11 @@
 		[LOADSAVE_AUTOSAVETIMER] = "自動セーブしています...",
 		[LOADSAVE_EXPORTS9XSTATE] = "snes9xTYLファイルが見つかりました",
 		// VIDEO
-		[VIDEO_ENGINE_APPROX] = "単一モード : ほぼ正確なソ\フトウェア描画",
-		[VIDEO_ENGINE_ACCUR] = "単一モード : 正確なソ\フトウェア描画",
+		[VIDEO_ENGINE_APPROX] = "単一モード : ほぼ正確なソフトウェア描画",
+		[VIDEO_ENGINE_ACCUR] = "単一モード : 正確なソフトウェア描画",
 		[VIDEO_ENGINE_ACCEL] = "単一モード : PSPアクセラレータ",
-		[VIDEO_ENGINE_ACCEL_ACCUR] = "複合モード : PSPアクセラレータ + 正確なソ\フトウェア描画",
-		[VIDEO_ENGINE_ACCEL_APPROX] = "複合モード : PSPアクセラレータ + ほぼ正確なソ\フトウェア描画",
+		[VIDEO_ENGINE_ACCEL_ACCUR] = "複合モード : PSPアクセラレータ + 正確なソフトウェア描画",
+		[VIDEO_ENGINE_ACCEL_APPROX] = "複合モード : PSPアクセラレータ + ほぼ正確なソフトウェア描画",
 		[VIDEO_FSKIP_AUTO] = "フレームスキップ : 自動",
 		[VIDEO_FSKIP_MANUAL] = "フレームスキップ : %d",
 		// Scroll Message
@@ -372,7 +372,7 @@
 		[SCROLL_DISCLAIMER] = "免責事項",
 		[SCROLL_OSK_DESC] = "検索する文字列を入力してください",
 		//Settings
-		[SETTINGS_NOTCOMPLETE] = "※設定ファイルが完全ではありません※\n\n以前のバージョンのものの可能\性があります。\n\n新しい設定が標準値で設定されます。",
+		[SETTINGS_NOTCOMPLETE] = "※設定ファイルが完全ではありません※\n\n以前のバージョンのものの可能性があります。\n\n新しい設定が標準値で設定されます。",
 		[SETTINGS_NOTFOUND] = "設定が見つかりません。標準設定を使います。",
 		[SETTINGS_FORCING_DEFAULT] = "強制的に標準設定を使用しています",
 		[SETTINGS_IGNORED] = "以前の互換性のないバージョンのINIファイルです。ファイルは無視されました。",

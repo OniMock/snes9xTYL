@@ -42,7 +42,7 @@ static void check_settings(){
 ////////////////////////////////////////////////////////////////////////////////////////
 unsigned long get_background_num(){
 	unzFile zip_file;
-	char str[256];
+	char str[LAUNCH_PATH_SIZE];
 	sprintf(str,"%s/DATA/logo.zip",LaunchDir);
 
 
@@ -71,7 +71,7 @@ void load_background(){
 	FILE *jpegFile;
 	unzFile zip_file;
 	unz_file_info unzinfo;
-	char str[256],*buffer;
+	char str[LAUNCH_PATH_SIZE],*buffer;
 	int l,height;
 	sprintf(str,"%s/DATA/logo.zip",LaunchDir);
 
@@ -204,7 +204,7 @@ void show_background(int mul,int add){
 //crc = 0 for default
 int save_rom_settings(int game_crc32,const char *name){
 	FILE *f;
-	char tmp_str[256];
+	char tmp_str[LAUNCH_PATH_SIZE];
 	int l;
 	if (game_crc32)	sprintf(tmp_str,"%s/PROFILES/s9xTYL_%08X.ini",LaunchDir,game_crc32);
 	else sprintf(tmp_str,"%s/PROFILES/s9xTYL_default.ini",LaunchDir);
@@ -265,7 +265,7 @@ int save_rom_settings(int game_crc32,const char *name){
 //crc = 0 for default
 static int load_rom_settings(int game_crc32){
 	FILE *f;
-	char tmp_str[256],rom_name[64];
+	char tmp_str[LAUNCH_PATH_SIZE],rom_name[64];
 	int l;
 	if (game_crc32)	sprintf(tmp_str,"%s/PROFILES/s9xTYL_%08X.ini",LaunchDir,game_crc32);
 	else sprintf(tmp_str,"%s/PROFILES/s9xTYL_default.ini",LaunchDir);
@@ -479,7 +479,7 @@ int load_buffer_settings(char *buffer){
 ////////////////////////////////////////////////////////////////////////////////////////
 static int save_settings(void){
 	FILE *f;
-	char tmp_str[256];
+	char tmp_str[LAUNCH_PATH_SIZE];
 	int l;
 	sprintf(tmp_str,"%s/s9xTYL.ini",LaunchDir);
 	f = fopen(tmp_str,"wb");
@@ -508,7 +508,7 @@ static int save_settings(void){
 ////////////////////////////////////////////////////////////////////////////////////////
 static int load_settings(void){
 	FILE *f;
-	char tmp_str[256];
+	char tmp_str[LAUNCH_PATH_SIZE];
 	int l;
 	sprintf(tmp_str,"%s/s9xTYL.ini",LaunchDir);
 	f = fopen(tmp_str,"rb");
@@ -859,7 +859,7 @@ static int os9x_findhacks(int game_crc32){
 	unsigned int i=0,j;
 	int _crc32;
 	char c;
-	char str[256];
+	char str[LAUNCH_PATH_SIZE];
 	unsigned int size_snesadvance;
 	unsigned char *snesadvance;
 	FILE *f;
@@ -1119,7 +1119,7 @@ static void net_send_settings() {
 #ifdef USE_ADHOC
 	unsigned int length;
 	FILE *f;
-	char filename[256];
+	char filename[LAUNCH_PATH_SIZE];
 	uint8 c;
 	char buffer[256];
 
@@ -1152,7 +1152,7 @@ static void net_send_settings() {
 #ifdef USE_ADHOC
 static void net_receive_settings() {
 	int ret;
-	char filename[256];
+	char filename[LAUNCH_PATH_SIZE];
 	uint8 c;
 	char buffer[256];
 	FILE *f;

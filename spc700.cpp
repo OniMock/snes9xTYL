@@ -219,7 +219,7 @@ void WARN (const char *s)
     S9xAPUOPrint (buffer, IAPU.PC - IAPU.RAM);
 #endif
 
-    sprintf (String, "Sound CPU executing %s at %04X\n%s\n", s, (uint32) (IAPU.PC - IAPU.RAM), buffer);
+    sprintf (String, "Sound CPU executing %s at %04lX\n%s\n", s, (uint32) (IAPU.PC - IAPU.RAM), buffer);
     S9xMessage (S9X_ERROR, S9X_APU_STOPPED, String);
 }
 

@@ -605,10 +605,8 @@ static void Freeze (STREAM stream)
 
 static void Freeze_Internal (STREAM stream)
 {
-    char buffer[1024];
+    char buffer[_MAX_PATH + 32];
     int i;
-
-    
 
     S9xSetSoundMute (TRUE);
 #ifdef ZSNES_FX

@@ -591,7 +591,7 @@ void danzeff_load(char *path)
 /* load all the guibits that make up the OSK */
 void danzeff_load16(char *path)
 {
-	char str_tmp[256];
+	char str_tmp[256 + 32];
 	u32 *temp_texture;
 
 	if (initialized) return;

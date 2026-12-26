@@ -156,7 +156,9 @@ void PspSelector::DisplayPspList()
 		sceNetEtherNtostr(m_PspList[i].m_Mac, tempStr);
 
 		//pspDebugScreenPrintf("  %s: %s\n", tempStr, m_PspList[i].m_Name);
-		sprintf(str,"  %s: %s\n", tempStr, m_PspList[i].m_Name);
+		sprintf(str,"  %s: ", tempStr);
+		strncat(str, m_PspList[i].m_Name, sizeof(str) - strlen(str) - 2);
+		strcat(str, "\n");
 		mh_print(0,8+i*8,(char*)str,col);
 	}
 }

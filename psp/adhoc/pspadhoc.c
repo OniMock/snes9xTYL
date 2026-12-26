@@ -154,7 +154,7 @@ int adhocInit(char *MatchingData)
         if (err != 0)
         {
         		pspDebugScreenInit();
-            printf("sceNetApctlGetState returns $%x\n", err);
+            printf("sceNetApctlGetState returns $%lx\n", err);
             sceKernelDelayThread(10*1000000); // 10sec to read before exit
 			return -1;
         }
@@ -198,7 +198,7 @@ int adhocInit(char *MatchingData)
 	if(err != 0)
 	{
 		pspDebugScreenInit();
-		printf("error = %x\n", err);
+		printf("error = %lx\n", err);
 	}
 	g_NetAdhocMatchingInit = true;
 
@@ -241,7 +241,7 @@ int adhocInit(char *MatchingData)
 	if(err != 0)
 	{
 		pspDebugScreenInit();
-		printf("error = %x\n", err);
+		printf("error = %lx\n", err);
 	}
 
 	g_NetAdhocMatchingStart = true;
@@ -771,7 +771,7 @@ int adhocTerm()
 		if(err != 0)
 		{
 			pspDebugScreenInit();
-			printf(" returned %x\n", err);
+			printf(" returned %lx\n", err);
 		}
 		g_NetAdhocctlConnect = false;
 	}
@@ -783,7 +783,7 @@ int adhocTerm()
 		if(err != 0)
 		{
 			pspDebugScreenInit();
-			printf("sceNetAdhocPdpDelete returned %x\n", err);
+			printf("sceNetAdhocPdpDelete returned %lx\n", err);
 		}
 		g_NetAdhocPdpCreate = false;
 	}
@@ -795,7 +795,7 @@ int adhocTerm()
 		if(err != 0)
 		{
 			pspDebugScreenInit();
-			printf("sceNetAdhocMatchingStop returned %x\n", err);
+			printf("sceNetAdhocMatchingStop returned %lx\n", err);
 		}
 		g_NetAdhocMatchingStart = false;
 	}
@@ -807,7 +807,7 @@ int adhocTerm()
 		if(err != 0)
 		{
 			pspDebugScreenInit();
-			printf("sceNetAdhocMatchingDelete returned %x\n", err);
+			printf("sceNetAdhocMatchingDelete returned %lx\n", err);
 		}
 		g_NetAdhocMatchingCreate = false;
 	}
@@ -819,7 +819,7 @@ int adhocTerm()
 		if(err != 0)
 		{
 			pspDebugScreenInit();
-			printf("sceNetAdhocMatchingTerm returned %x\n", err);
+			printf("sceNetAdhocMatchingTerm returned %lx\n", err);
 		}
 		g_NetAdhocMatchingInit = false;
 	}
@@ -831,7 +831,7 @@ int adhocTerm()
 		if(err != 0)
 		{
 			pspDebugScreenInit();
-			printf("sceNetAdhocctlTerm returned %x\n", err);
+			printf("sceNetAdhocctlTerm returned %lx\n", err);
 		}
 		g_NetAdhocctlInit = false;
 	}
@@ -843,7 +843,7 @@ int adhocTerm()
 		if(err != 0)
 		{
 			pspDebugScreenInit();
-			printf("sceNetAdhocTerm returned %x\n", err);
+			printf("sceNetAdhocTerm returned %lx\n", err);
 		}
 		g_NetAdhocInit = false;
 	}
@@ -855,7 +855,7 @@ int adhocTerm()
 		if(err != 0)
 		{
 			pspDebugScreenInit();
-			printf("sceNetTerm returned %x\n", err);
+			printf("sceNetTerm returned %lx\n", err);
 		}
 		g_NetInit = false;
 	}

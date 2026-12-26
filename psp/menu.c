@@ -97,11 +97,11 @@ extern int os9x_btn_positive_code;
 extern int os9x_btn_negative_code;
 extern const char *os9x_btn_positive_str;
 extern const char *os9x_btn_negative_str;
-extern char LaunchDir[256];
+extern char LaunchDir[LAUNCH_DIR_SIZE];
 extern char romPath[256];
 extern char lastRom[256];
 extern char LastPath[256];
-extern char str_tmp[256];
+extern char str_tmp[LAUNCH_PATH_SIZE];
 extern int os9x_inputs[32],os9x_inputs_analog,os9x_fpslimit,os9x_apu_ratio;
 extern unsigned int os9x_gammavalue, os9x_autofskip_MaxSkipFrames;
 int exit_menu,menu_modified,cheats_modified;
@@ -112,7 +112,7 @@ int menu_musiclen;
 char *menu_musicdata;
 int menu_musicidx=-1;
 extern int os9x_vol_adjust;
-extern char os9x_viewfile_path[256];
+extern char os9x_viewfile_path[LAUNCH_PATH_SIZE];
 
 extern void S9xReset (void);
 
@@ -430,7 +430,9 @@ static int menu_viewfile(char *mode) {
 	if (mode) {mode[0]=0;return 0;}
 
 	strncpy(lastpath_save,LastPath,255);
+	lastpath_save[255] = '\0';
 	strncpy(LastPath,os9x_viewfile_path,255);
+	LastPath[255] = '\0';
 	filer_init(s9xTYL_msg[MENU_ICONS_MISC_FILEVIEWER], LastPath);
 	if (getNoExtFilePath(filename,1)==1) {
 
@@ -564,6 +566,7 @@ static int menu_viewfile(char *mode) {
 				}
 				strcpy(viewfile_oldfilename,filename);
 				strncpy(os9x_viewfile_path,LastPath,255);
+				os9x_viewfile_path[255] = '\0';
 
 				p=strrchr(filename,'/');
 				if (!p) p=filename;
@@ -581,6 +584,7 @@ static int menu_viewfile(char *mode) {
 		}
 	}
 	strncpy(LastPath,lastpath_save,255);
+	LastPath[255] = '\0';
 	return 0;
 }
 
@@ -1496,7 +1500,7 @@ static void menu_startmusic(){
 		OSPC_PlayBuffer(menu_musicdata,menu_musiclen,1,MAXVOLUME*2/3);
 
 		if (strlen(OSPC_GameTitle())) strcpy(menu_music_gametitle,OSPC_GameTitle());
-		else strncpy(menu_music_gametitle,str_tmp,33);
+		else { strncpy(menu_music_gametitle,str_tmp,33); menu_music_gametitle[33 - 1] = '\0'; }
 		if (strlen(OSPC_SongName())) strcpy(menu_music_songname,OSPC_SongName());
 		else strcpy(menu_music_songname, s9xTYL_msg[MENU_MISC_BGMUSIC_UNKNOWN]);
 		if (strlen(OSPC_Author())) strcpy(menu_music_author,OSPC_Author());
@@ -1735,7 +1739,6 @@ static int menu_clockspeed(char *mode) {
 static int menu_favorites(char *mode) {
 	extern int in_favorites_view;
 	extern int os9x_getnewfile;
-	extern char LaunchDir[256];
 	if (mode) { mode[0] = 0; return 0; }
 
 	fav_init(LaunchDir);
@@ -3292,14 +3295,14 @@ static int menu_addRAWcode(char *mode) {
 	sprintf(my_code,"00000000");
 	retval = InputCodeBox(s9xTYL_msg[MENU_CHEATS_ENTERRAW], "%X%X%X%X%X%X - %X%X", my_code);
 	if (!retval) {
-		sscanf (my_code, "%x", &data);
+		sscanf (my_code, "%lx", &data);
 		uint32 address = data >> 8;
     uint8 byte = (uint8) data;
 		cheats_modified=1;
 		if (S9xAddCheat(1,1,address,byte)) {
 			msgBoxLines(s9xTYL_msg[ERR_ADD_CODE], 60);
 		} else {
-			sprintf(Cheat.c[Cheat.num_cheats-1].name,"cht%d",Cheat.num_cheats);
+			sprintf(Cheat.c[Cheat.num_cheats-1].name,"cht%lu",Cheat.num_cheats);
 			menu_inputName(Cheat.c[Cheat.num_cheats-1].name);
 			S9xEnableCheat(Cheat.num_cheats-1);
 		}
@@ -3334,7 +3337,7 @@ static int menu_addGGcode(char *mode) {
 			if (S9xAddCheat(1,1,address,byte)) {
 				msgBoxLines(s9xTYL_msg[ERR_ADD_CODE], 60);
 			} else {
-				sprintf(Cheat.c[Cheat.num_cheats-1].name,"cht%d",Cheat.num_cheats);
+				sprintf(Cheat.c[Cheat.num_cheats-1].name,"cht%lu",Cheat.num_cheats);
 				menu_inputName(Cheat.c[Cheat.num_cheats-1].name);
 				S9xEnableCheat(Cheat.num_cheats-1);
 			}
@@ -3366,7 +3369,7 @@ static int menu_addPARcode(char *mode) {
 			if (S9xAddCheat(1,1,address,byte)) {
 				msgBoxLines(s9xTYL_msg[ERR_ADD_CODE], 60);
 			} else {
-				sprintf(Cheat.c[Cheat.num_cheats-1].name,"cht%d",Cheat.num_cheats);
+				sprintf(Cheat.c[Cheat.num_cheats-1].name,"cht%lu",Cheat.num_cheats);
 				menu_inputName(Cheat.c[Cheat.num_cheats-1].name);
 				S9xEnableCheat(Cheat.num_cheats-1);
 			}
@@ -3400,7 +3403,7 @@ static int menu_addGFcode(char *mode) {
 				msgBoxLines(s9xTYL_msg[ERR_ADD_CODE], 60);
 				break;
 				} else {
-					sprintf(Cheat.c[Cheat.num_cheats-1].name,"cht%d",Cheat.num_cheats);
+					sprintf(Cheat.c[Cheat.num_cheats-1].name,"cht%lu",Cheat.num_cheats);
 					menu_inputName(Cheat.c[Cheat.num_cheats-1].name);
 					S9xEnableCheat(Cheat.num_cheats-1);
 				}
@@ -3436,13 +3439,13 @@ static int menu_selcode() {
 		cheats_nextpage_available ? CHEATS_ACTIVE_COL : CHEATS_DISABLED_COL);
 		for (i = 0; i < cheats_dispnum; i++) {
 			if (i == sel)
-				sprintf(str_tmp,"%c%s:%06X -> %02X",
+				sprintf(str_tmp,"%c%s:%06lX -> %02X",
 					(cpt >> 2) & 1 ? '>' : ' ',
 					Cheat.c[cheats_cur].name,
 					Cheat.c[cheats_cur].address,
 					Cheat.c[cheats_cur].byte);
 			else
-				sprintf(str_tmp,"%s:%06X -> %02X",
+				sprintf(str_tmp,"%s:%06lX -> %02X",
 					Cheat.c[cheats_cur].name,
 					Cheat.c[cheats_cur].address,
 					Cheat.c[cheats_cur].byte);
@@ -3752,7 +3755,7 @@ static int menu_versioninfos(char *mode) {
 		mh_printLimit(menu_panel_pos+5,104+15,479,272,str_tmp,GFX_COL);
 		sprintf(str_tmp, s9xTYL_msg[MENU_ABOUT_VERSION_GCCVER], __VERSION__);
 		mh_printLimit(menu_panel_pos+5,104+30,479,272,str_tmp,GREETINGS0_COL);
-		sprintf(str_tmp,"CRC32 : 0x%X",g_ROMCRC32);
+		sprintf(str_tmp,"CRC32 : 0x%lX",g_ROMCRC32);
 		mh_printLimit(menu_panel_pos+5,104+45,479,272,str_tmp,GREETINGS0_COL);
 
 		if (to_exit) {
@@ -4402,7 +4405,7 @@ int root_menu(void) {
 				mh_print(290 + (cheats_prevmsg_len + 4) * 5, 18, s9xTYL_msg[MENU_CHEATS_NEXTPAGE],
 					cheats_nextpage_available ? CHEATS_ACTIVE_COL : CHEATS_DISABLED_COL);
 				for (i = 0; i < cheats_dispnum; i++) {
-					sprintf(str_tmp,"%s:%06X -> %02X",
+					sprintf(str_tmp,"%s:%06lX -> %02X",
 						Cheat.c[cheats_cur].name,
 						Cheat.c[cheats_cur].address,
 						Cheat.c[cheats_cur].byte);

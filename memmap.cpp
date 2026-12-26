@@ -2107,8 +2107,13 @@ void CMemory::InitROM (bool8 Interleaved)
 	
     for (i =0; i < 4; i++)
     	if (strchr("ABCDEFGHIJKLMNOPQRSTUVWXYZ", ROMName[i]) == NULL) break;
-    if (i == 4) sprintf (String, "%s\nROMId: %s  %s: %2.2s",
-			String, ROMId, s9xTYL_msg[COMPANY], CompanyId);
+    if (i == 4) {
+        char rom_info[64];
+        sprintf (rom_info, "\nROMId: %s  %s: %2.2s",
+                 ROMId, s9xTYL_msg[COMPANY], CompanyId);
+        strcat (String, rom_info);
+    }
+
 #else
     sprintf (String, "\"%s\" [%s] %s, %s\nType: %s, Mode: %s, TV: %s, S-RAM: %s",
 	     ROMName,
@@ -3573,12 +3578,16 @@ const char *CMemory::KartContents ()
 
     sprintf (tmp, "%s", Contents [(ROMType & 0xf) % 3]);
 
-	if (Settings.SPC7110 && Settings.SPC7110RTC)
-		sprintf (tmp, "%s+%s", tmp, "SPC7110+RTC");
-	else if (Settings.SPC7110)
-		sprintf (tmp, "%s+%s", tmp, "SPC7110");
-	else if ((ROMType & 0xf) >= 3)
-		sprintf (tmp, "%s+%s", tmp, CoPro [(ROMType & 0xf0) >> 4]);
+    if (Settings.SPC7110 && Settings.SPC7110RTC) {
+        strcat (tmp, "+");
+        strcat (tmp, "SPC7110+RTC");
+    } else if (Settings.SPC7110) {
+        strcat (tmp, "+");
+        strcat (tmp, "SPC7110");
+    } else if ((ROMType & 0xf) >= 3) {
+        strcat (tmp, "+");
+        strcat (tmp, CoPro [(ROMType & 0xf0) >> 4]);
+    }
 
     return (tmp);
 }

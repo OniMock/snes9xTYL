@@ -262,12 +262,12 @@ const char *S9xGetSaveFilename( const char *e );
 int os9x_apu_ratio,os9x_fpslimit;
 int os9x_usballowed;
 
-char str_tmp[256];
-char LaunchDir[256];
-char SaveDir[256];
+char str_tmp[LAUNCH_PATH_SIZE];
+char LaunchDir[LAUNCH_DIR_SIZE];
+char SaveDir[LAUNCH_PATH_SIZE];
 char romPath[256];
 char lastRom[256];
-char os9x_viewfile_path[256];
+char os9x_viewfile_path[LAUNCH_PATH_SIZE];
 
 char os9x_nickname[256];
 int os9x_timezone,os9x_daylsavings;
@@ -418,7 +418,7 @@ static uint8 __attribute__((aligned(64))) 	GFX_ZBuffer[SNES_WIDTH * SNES_HEIGHT_
 static uint8 __attribute__((aligned(64))) 	GFX_SubZBuffer[SNES_WIDTH * SNES_HEIGHT_EXTENDED * 2];
 
 
-#define timercmp(a, b, CMP)	(((a)->tv_sec == (b)->tv_sec) ? ((a)->tv_usec CMP (b)->tv_usec) : ((a)->tv_sec CMP (b)->tv_sec))
+//#define timercmp(a, b, CMP)	(((a)->tv_sec == (b)->tv_sec) ? ((a)->tv_usec CMP (b)->tv_usec) : ((a)->tv_sec CMP (b)->tv_sec))
 
 extern "C"{
 
@@ -431,7 +431,7 @@ int psp_ExitCheck(){
 static void ErrorExit(const char *msg)
 {
 	FILE* f;
-	char tmp_str[256];
+	char tmp_str[LAUNCH_PATH_SIZE];
 	sprintf(tmp_str,"%s/erorr.txt",LaunchDir);
 	f = fopen(tmp_str,"wb");
 	if (!f){
@@ -1394,7 +1394,9 @@ static int S9xProcessSound (SceSize ,void *) {
 	IAPU.RAM=apu_ram_save;
 	memcpy(IAPU.RAM,IAPUuncached.RAM,0x10000);
 
-	memcpy(&APUPack.APU,&APUuncached,sizeof(struct SAPU));
+	// Disabled because APUuncached aliases APUPack.APU; this would be a
+	// restrict-violating self-copy and does not synchronize any state.
+	// memcpy(&APUPack.APU,&APUuncached,sizeof(struct SAPU));
 #endif
 	//do it each time since it's updatable from menu
 	for (i = 0; i < 256; i++) S9xAPUCycles [i] = (int)S9xAPUCycleLengths [i] * (int)(IAPU.OneCycle) *os9x_apu_ratio / 256;
@@ -1525,7 +1527,9 @@ static int S9xProcessSound (SceSize ,void *) {
 
 
 	//*((int*)(APUPack.APU.OutPorts))=*((int*)(APUPack.APU.OutPorts));//to avoid losing OutPorts value
-	memcpy(&APUuncached,&APUPack.APU,sizeof(struct SAPU));
+	// Disabled for the same reason: APUuncached aliases APUPack.APU, so
+	// this reverse copy is also a restrict-violating no-op.
+	// memcpy(&APUuncached,&APUPack.APU,sizeof(struct SAPU));
 	//	debug_log( "thread end");
 #endif
   return (0);
@@ -2666,7 +2670,7 @@ int main(int argc,char **argv) {
 	/* Enable profiling */
 	//pspDebugProfilerEnable();
 #if defined(ME_SOUND) || defined(HOME_HOOK)
-	char str[256];
+	char str[LAUNCH_PATH_SIZE];
 	devkit_version = sceKernelDevkitVersion();
 	SceUID mod;
 #endif
@@ -3566,7 +3570,7 @@ static void show_message() {
 //
 ////////////////////////////////////////////////////////////////////////////////////////
 static void welcome_message(){
-	char str[256];
+	char str[LAUNCH_PATH_SIZE];
 	int res,show_msg=1;
 	SceIoStat stat;
 
@@ -4036,6 +4040,7 @@ static int user_main(SceSize args, void* argp) {
 	if (os9x_autostart) {
 		strcpy(rom_filename, romPath);
 		strncat(rom_filename, lastRom, 255 - strlen(romPath));
+		rom_filename[255] = '\0';
 		open_snes_rom();
 	}
 

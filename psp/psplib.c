@@ -6,6 +6,9 @@
 
 #include "psp.h"
 
+#ifdef PATH_MAX
+#undef PATH_MAX /* because PSPSDK defines 1024 */
+#endif
 #define PATH_MAX 256
 
 #if 0

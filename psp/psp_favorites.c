@@ -16,12 +16,14 @@
 
 /* ---- Internal state ---- */
 
+#define FAV_FILE_PATH_MAX (FAV_PATH_MAX + 32)
+
 /* In-memory favorites table: static allocation, no heap needed. */
 static char  s_favorites[FAV_MAX_ENTRIES][FAV_PATH_MAX];
 static int   s_fav_count = 0;
 
 /* Full path to the favorites file on the memory stick. */
-static char  s_fav_file[FAV_PATH_MAX];
+static char  s_fav_file[FAV_FILE_PATH_MAX];
 
 /* Indicates whether fav_init() has been called. */
 static int   s_initialized = 0;
@@ -66,8 +68,7 @@ void fav_init(const char *save_dir)
         if (line[0] == '\0')
             continue; /* Skip blank lines. */
 
-        strncpy(s_favorites[s_fav_count], line, FAV_PATH_MAX - 1);
-        s_favorites[s_fav_count][FAV_PATH_MAX - 1] = '\0';
+        snprintf(s_favorites[s_fav_count], FAV_PATH_MAX, "%s", line);
         s_fav_count++;
     }
 

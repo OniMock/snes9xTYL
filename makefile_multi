@@ -23,7 +23,7 @@ INCDIR = psp psp/me psp/openspc++ psp/adhoc danzeff
 CFLAGS = -march=allegrex -O2 -G0 -Wall -pipe \
 	-fsingle-precision-constant -fpredictive-commoning -ffunction-sections -frename-registers -fno-gcse \
 	-finline-functions -finline-limit=20000 -falign-functions=64 -falign-loops=64 -fno-align-jumps -fno-align-labels \
-	-Wno-incompatible-pointer-types -Wno-format -Wno-array-bounds \
+	-Wno-array-bounds -Wno-unused -Wno-misleading-indentation \
 	-DFW3X -DPSP -D__PSP__ -DEMUNAME_VERSION="\"$(EMUNAME_VERSION)\"" -DPROJECT_NAME="\"$(PROJECT_NAME)\"" -DPROJECT_VERSION="\"$(PROJECT_VERSION)\""
 LDFLAGS =
 
@@ -53,8 +53,7 @@ PSP_EBOOT_TITLE = $(EMUNAME_VERSION)
 PSP_EBOOT_ICON = data/icon0.png
 PSP_EBOOT_PIC1 = data/pic1.png
 PSP_EBOOT_PIC0 = data/pic0.png
-PSP_EBOOT_SOUND = data/snd0.at3
-EBOOT_EXTRA += $(PSP_EBOOT_SOUND)
+PSP_EBOOT_SND0 = data/snd0.at3
 
 
 # Object files
@@ -120,13 +119,8 @@ CFLAGS += -DNOKERNEL
 PSPSDK = $(shell psp-config --pspsdk-path)
 override EBOOT_OBJS =
 include $(PSPSDK)/lib/build.mak
-# Override the default EBOOT.PBP rule to include XMB sound
-ifdef BUILD_PRX
-EBOOT.PBP: $(TARGET).prx PARAM.SFO $(PSP_EBOOT_ICON) $(PSP_EBOOT_PIC0) $(PSP_EBOOT_PIC1) $(PSP_EBOOT_SOUND)
-	pack-pbp $@ PARAM.SFO $(PSP_EBOOT_ICON) NULL $(PSP_EBOOT_PIC0) $(PSP_EBOOT_PIC1) $(PSP_EBOOT_SOUND) $< NULL
-else
-EBOOT.PBP: $(TARGET).elf PARAM.SFO $(PSP_EBOOT_ICON) $(PSP_EBOOT_PIC0) $(PSP_EBOOT_PIC1) $(PSP_EBOOT_SOUND)
-	pack-pbp $@ PARAM.SFO $(PSP_EBOOT_ICON) NULL $(PSP_EBOOT_PIC0) $(PSP_EBOOT_PIC1) $(PSP_EBOOT_SOUND) $< NULL
-endif
+
+$(PSP_EBOOT): $(PSP_EBOOT_ICON) $(PSP_EBOOT_PIC0) $(PSP_EBOOT_PIC1) $(PSP_EBOOT_SND0)
+
 clean:
 OBJS += $(MEOBJ) $(NETOBJ) $(HOMEHOOKOBJ)

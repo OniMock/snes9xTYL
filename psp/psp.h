@@ -9,6 +9,9 @@ extern int os9x_apu_ratio;
 
 #define MESSAGE_DAYS 1  //show boot message every ... days
 
+#define LAUNCH_DIR_SIZE 256
+#define LAUNCH_PATH_SIZE (LAUNCH_DIR_SIZE + 32)
+
 
 #define RELEASE
 

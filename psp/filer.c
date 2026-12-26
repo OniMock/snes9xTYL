@@ -73,8 +73,8 @@ int in_favorites_view = 0;
 extern volatile int g_bSleep, g_bLoop;
 extern int  os9x_cpuclock, os9x_usballowed;
 extern int  os9x_lowbat;
-extern char LaunchDir[256];
-extern char SaveDir[256];
+extern char LaunchDir[LAUNCH_DIR_SIZE];
+extern char SaveDir[LAUNCH_PATH_SIZE];
 extern int  os9x_language;
 extern int  os9x_netplay;
 extern int  os9x_btn_positive_code;
@@ -341,7 +341,9 @@ static void dirlist_scan(const char *path)
         if (de.d_stat.st_attr & FIO_SO_IFDIR) {
             /* Directory */
             DirEntry *e = &g_dir.entries[g_dir.count++];
-            snprintf(e->name, MAX_NAME_LEN, "%s/", de.d_name);
+            strncpy(e->name, de.d_name, MAX_NAME_LEN - 2);
+            e->name[MAX_NAME_LEN - 2] = '\0';
+            strcat(e->name, "/");
             e->is_dir = 1; e->is_favorite = 0; e->has_jpeg = 0;
 
         } else if (getExtId(de.d_name) != EXT_UNKNOWN) {
@@ -434,7 +436,9 @@ static void dirlist_scan_noext(const char *path)
 
         DirEntry *e = &g_dir.entries[g_dir.count++];
         if (de.d_stat.st_attr & FIO_SO_IFDIR) {
-            snprintf(e->name, MAX_NAME_LEN, "%s/", de.d_name);
+            strncpy(e->name, de.d_name, MAX_NAME_LEN - 2);
+            e->name[MAX_NAME_LEN - 2] = '\0';
+            strcat(e->name, "/");
             e->is_dir = 1;
         } else {
             strncpy(e->name, de.d_name, MAX_NAME_LEN - 1);
@@ -554,15 +558,18 @@ static void validate_path(char *path, char *lp, const char *ld)
     int test_fd;
 
     if (path[0] != '\0' && path[strlen(path) - 1] != '/') {
-        strcat(path, "/");
+        size_t len = strlen(path);
+        if (len + 1 < MAXPATH) {
+            path[len] = '/';
+            path[len + 1] = '\0';
+        }
         strcpy(lp, path);
     }
 
     test_fd = sceIoDopen(path);
     if (test_fd < 0) {
-        strcpy(path, ld);
-        strcat(path, "/");
-        test_fd = sceIoDopen(path);
+        int written = snprintf(path, MAXPATH, "%s/", ld);
+        test_fd = (written >= 0 && written < MAXPATH) ? sceIoDopen(path) : -1;
         if (test_fd < 0) {
             /* Copy only the drive root (e.g. "ms0:/" = 5 chars).
              * memcpy avoids -Wstringop-truncation; null-term is set manually. */

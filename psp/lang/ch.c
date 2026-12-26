@@ -168,15 +168,15 @@
 		[MENU_CONTROLS_INPUT_NOFORMENU] = "請選擇模擬器菜單的按鍵",
 #ifdef HOME_HOOK
 		[MENU_CONTROLS_INPUT_DEFAULT] = "請選默認配置文件: \n\n"
-			SJIS_CROSS " - 默認, 使用PSP的十\字鍵作為SFC的十\字鍵。\n\n"
-			SJIS_CIRCLE " - 默認, 使用PSP的搖杆作為SFC的十\字鍵。\n\n"
-			SJIS_SQUARE " - 默認, 使用PSP的十\字鍵/搖杆作為SFC的十\字鍵。\n\n"
+			SJIS_CROSS " - 默認, 使用PSP的十字鍵作為SFC的十字鍵。\n\n"
+			SJIS_CIRCLE " - 默認, 使用PSP的搖杆作為SFC的十字鍵。\n\n"
+			SJIS_SQUARE " - 默認, 使用PSP的十字鍵/搖杆作為SFC的十字鍵。\n\n"
 			SJIS_TRIANGLE " 取消\n",
 #else
 		[MENU_CONTROLS_INPUT_DEFAULT] = "選擇默認設置: \n\n"
-			SJIS_CROSS " - 默認, 使用PSP的十\字鍵作為SFC的十\字鍵，搖杆左打開菜單。\n\n"
-			SJIS_CIRCLE " - 默認, 使用PSP的搖杆作為SFC的十\字鍵，十\字鍵左打開菜單。\n\n"
-			SJIS_SQUARE " - 默認, 使用PSP的十\字鍵/搖杆作為SFC的十\字鍵，L+R打開菜單。\n\n"
+			SJIS_CROSS " - 默認, 使用PSP的十字鍵作為SFC的十字鍵，搖杆左打開菜單。\n\n"
+			SJIS_CIRCLE " - 默認, 使用PSP的搖杆作為SFC的十字鍵，十字鍵左打開菜單。\n\n"
+			SJIS_SQUARE " - 默認, 使用PSP的十字鍵/搖杆作為SFC的十字鍵，L+R打開菜單。\n\n"
 			SJIS_TRIANGLE " 取消\n",
 #endif
 
@@ -230,7 +230,7 @@
 		[MENU_VIDEO_FSKIP_CHANGEAUTO_AUTO] = "   低於設定値時自動更改",
 		[MENU_VIDEO_FSKIP_CHANGEAUTO_FIXED] = "   固定",
 
-		[MENU_STATUS_VIDEO_SCRCALIB] = "十\字鍵 : 畫面位置  " SJIS_STAR "  搖杆 : 畫面尺寸  " SJIS_STAR "  " SJIS_TRIANGLE " 默認  " SJIS_STAR "  %s 退出",
+		[MENU_STATUS_VIDEO_SCRCALIB] = "十字鍵 : 畫面位置  " SJIS_STAR "  搖杆 : 畫面尺寸  " SJIS_STAR "  " SJIS_TRIANGLE " 默認  " SJIS_STAR "  %s 退出",
 
 		// SOUND OPTIONS
 		[MENU_ICONS_SOUND] = "音頻",

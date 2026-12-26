@@ -313,6 +313,11 @@ int inputBoxOK(const char *msg) {
 	}
 }
 
+static void strcat_char(char *dst, char c) {
+	char s[2] = { c, 0 };
+	strcat(dst, s);
+}
+
 /////////////////////////////////////////////////
 //  InputCodeBox : handle input of a formatted code
 //
@@ -390,24 +395,26 @@ int InputCodeBox(const char *msg,const char *fmt,char *code) {
 			if (c==0) {
 				if (fmt[i]=='%') c=1;
 				else {
-					sprintf(msgCodeBox,"%s%c",msgCodeBox,fmt[i]);
+					strcat_char(msgCodeBox, fmt[i]);
 					strcat(tmpstr," ");
 				}
 			} else if (c==1) {
 				if (strchr("Aa9X",fmt[i])) {
-					sprintf(msgCodeBox,"%s%c",msgCodeBox,newCode[j]);
+					strcat_char(msgCodeBox, newCode[j]);
 					if ((j==sel)&&(cpt>>3)&1) strcat(tmpstr,"^");
 					else strcat(tmpstr," ");
 					j++;
 				} else {
-					sprintf(msgCodeBox,"%s%c",msgCodeBox,fmt[i]);
+					strcat_char(msgCodeBox, fmt[i]);
 					strcat(tmpstr," ");
 				}
 				c=0;
 			}
 			i++;
 		}
-		sprintf(msgCodeBox,"%s\n%s\n",msgCodeBox,tmpstr);
+		strcat(msgCodeBox, "\n");
+		strcat(msgCodeBox, tmpstr);
+		strcat(msgCodeBox, "\n");
 
 		//display it
 		i = msgBoxLinesRaw(msgCodeBox,l);

@@ -1394,7 +1394,9 @@ static int S9xProcessSound (SceSize ,void *) {
 	IAPU.RAM=apu_ram_save;
 	memcpy(IAPU.RAM,IAPUuncached.RAM,0x10000);
 
-	memcpy(&APUPack.APU,&APUuncached,sizeof(struct SAPU));
+	// Disabled because APUuncached aliases APUPack.APU; this would be a
+	// restrict-violating self-copy and does not synchronize any state.
+	// memcpy(&APUPack.APU,&APUuncached,sizeof(struct SAPU));
 #endif
 	//do it each time since it's updatable from menu
 	for (i = 0; i < 256; i++) S9xAPUCycles [i] = (int)S9xAPUCycleLengths [i] * (int)(IAPU.OneCycle) *os9x_apu_ratio / 256;
@@ -1525,7 +1527,9 @@ static int S9xProcessSound (SceSize ,void *) {
 
 
 	//*((int*)(APUPack.APU.OutPorts))=*((int*)(APUPack.APU.OutPorts));//to avoid losing OutPorts value
-	memcpy(&APUuncached,&APUPack.APU,sizeof(struct SAPU));
+	// Disabled for the same reason: APUuncached aliases APUPack.APU, so
+	// this reverse copy is also a restrict-violating no-op.
+	// memcpy(&APUuncached,&APUPack.APU,sizeof(struct SAPU));
 	//	debug_log( "thread end");
 #endif
   return (0);

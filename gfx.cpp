@@ -2514,11 +2514,18 @@ PROF_START(11);
 	{
 		asmClearScreenFast16(GPUPack.GFX.Screen,starty,endy,back);	
 	}
-		
-	if ((os9x_ShowSub==4)&&(ADD_OR_SUB_ON_ANYTHING)
-		&& ( (GPUPack.GFX.r2130 & 0x30) != 0x30)
-		&& ( !((GPUPack.GFX.r2130 & 0x30) == 0x10) && ( IPPU.Clip[1].Count[5] == 0))
-		&& ANYTHING_ON_SUB /*hack*/ )
+
+	// Reuse the existing fast subscreen compositor for approximate software rendering.
+	const bool8 useFastSubScreen =
+		(os9x_ShowSub == 4) ||
+		(os9x_softrendering == 0 && os9x_ShowSub == 0
+		 && ADD_OR_SUB_ON_ANYTHING
+		 && (GPUPack.GFX.r2130 & 0x30) != 0x30
+		 && (GPUPack.GFX.r2130 & 0x30) != 0x10
+		 && IPPU.Clip[1].Count[5] == 0
+		 && ANYTHING_ON_SUB /*hack*/ );
+
+	if (useFastSubScreen)
 	{
 		asmClearScreenFast16(GPUPack.GFX.SubScreen,starty,endy,/*back*/0);
 	}
@@ -2554,10 +2561,7 @@ PROF_END(11);
 	    OB_SUB = ON_SUB(4);// &&  os9x_OBJ;
 	} else BG0_SUB=BG1_SUB=BG2_SUB=BG3_SUB=OB_SUB=0;
 	
-	if ((os9x_ShowSub==4)&&(ADD_OR_SUB_ON_ANYTHING)
-			&& ( (GPUPack.GFX.r2130 & 0x30) != 0x30)
-			&& ( !((GPUPack.GFX.r2130 & 0x30) == 0x10) && ( IPPU.Clip[1].Count[5] == 0))
-			&& ANYTHING_ON_SUB /*hack*/)
+	if (useFastSubScreen)
 	{
 	
 		if (PPUPack.PPU.BGMode <= 1)
